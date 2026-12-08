@@ -1,0 +1,296 @@
+/*
+Theme Name: Fresh Consultant Theme
+Theme URI: https://github.com/USERNAME/fresh-consultant-theme
+Author: Nama Kamu
+Author URI: https://github.com/USERNAME
+Description: Tema WordPress kustom untuk Fresh Consultant - lembaga pelatihan & sertifikasi K3. Dibuat untuk Tes Tahap Pertama Fullstack Website Developer PT Arena Wisata Mandiri.
+Version: 1.0.0
+Requires at least: 6.0
+Requires PHP: 8.0
+License: GNU General Public License v2 or later
+Text Domain: fresh-consultant
+*/
+
+/* ===== CSS VARIABLES (Design System) ===== */
+:root {
+  /* Warna utama dari desain */
+  --color-primary: #0d4a9e;        /* Biru tombol CTA */
+  --color-primary-dark: #0a3a7d;
+  --color-navy: #0a1733;           /* Footer gelap */
+  --color-navy-2: #0e2148;         /* Panel gradient form */
+  --color-bg-soft: #eef4fb;        /* Section abu kebiruan */
+  --color-bg-card: #f4f7fb;        /* Background accordion/list */
+  --color-text: #1a2b4a;
+  --color-text-muted: #6b7a99;
+  --color-white: #ffffff;
+  --color-success: #22c55e;
+  --color-danger: #ef4444;
+
+  /* Tipografi */
+  --font-family: 'Plus Jakarta Sans', 'Segoe UI', sans-serif;
+
+  /* Bentuk & spacing */
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 16px;
+  --radius-pill: 999px;
+  --shadow-card: 0 2px 12px rgba(10, 23, 51, 0.08);
+  --shadow-card-hover: 0 8px 24px rgba(10, 23, 51, 0.15);
+  --container: 1200px;
+}
+
+/* ===== RESET DASAR ===== */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: var(--font-family);
+  color: var(--color-text);
+  background: var(--color-white);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+img { max-width: 100%; height: auto; display: block; }
+a { color: inherit; text-decoration: none; }
+ul { list-style: none; }
+
+/* ===== LAYOUT ===== */
+.container {
+  max-width: var(--container);
+  margin-inline: auto;
+  padding-inline: 20px;
+}
+
+/* ===== TOMBOL ===== */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 24px;
+  border-radius: var(--radius-pill);
+  border: none;
+  font-weight: 600;
+  font-size: 15px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+.btn-primary {
+  background: var(--color-primary);
+  color: var(--color-white);
+}
+.btn-primary:hover {
+  background: var(--color-primary-dark);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 16px rgba(13, 74, 158, 0.3);
+}
+
+/* ===== HEADER ===== */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: var(--color-white);
+  box-shadow: 0 1px 0 rgba(10, 23, 51, 0.06);
+}
+.header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  height: 76px;
+}
+
+/* Logo */
+.site-logo-text {
+  font-weight: 800;
+  font-size: 20px;
+  color: var(--color-primary);
+  line-height: 1;
+  letter-spacing: 0.5px;
+}
+.site-logo-text span {
+  display: block;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--color-text);
+  letter-spacing: 2px;
+}
+
+/* Menu */
+.nav-list {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.nav-list > li { position: relative; }
+.nav-list a {
+  display: block;
+  padding: 10px 14px;
+  font-weight: 500;
+  font-size: 15px;
+  color: var(--color-text);
+  border-radius: var(--radius-sm);
+  transition: color 0.2s ease, background 0.2s ease;
+}
+.nav-list a:hover,
+.nav-list .current-menu-item > a,
+.nav-list .current_page_item > a {
+  color: var(--color-primary);
+}
+
+/* Dropdown submenu (Pelatihan ▾) */
+.nav-list .menu-item-has-children > a::after {
+  content: '▾';
+  margin-left: 6px;
+  font-size: 12px;
+}
+.nav-list .sub-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  min-width: 200px;
+  background: var(--color-white);
+  border-radius: var(--radius-md);
+  box-shadow: var(--shadow-card-hover);
+  padding: 8px;
+  opacity: 0;
+  visibility: hidden;
+  transform: translateY(8px);
+  transition: all 0.25s ease;
+}
+.nav-list li:hover > .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+}
+.nav-list .sub-menu a { padding: 10px 14px; font-size: 14px; }
+
+/* Aksi kanan header */
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.search-toggle {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid rgba(10, 23, 51, 0.15);
+  background: transparent;
+  cursor: pointer;
+  font-size: 16px;
+  transition: border-color 0.2s ease;
+}
+.search-toggle:hover { border-color: var(--color-primary); }
+
+/* Hamburger (mobile) */
+.nav-toggle {
+  display: none;
+  flex-direction: column;
+  gap: 5px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 8px;
+}
+.nav-toggle span {
+  width: 24px;
+  height: 2px;
+  background: var(--color-text);
+  transition: all 0.3s ease;
+}
+
+/* ===== FOOTER ===== */
+.site-footer {
+  background: var(--color-navy);
+  color: #c8d2e4;
+  padding-top: 64px;
+  font-size: 14px;
+}
+.footer-grid {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1.2fr;
+  gap: 48px;
+  padding-bottom: 48px;
+}
+.footer-logo {
+  font-weight: 800;
+  font-size: 22px;
+  color: var(--color-white);
+  margin-bottom: 20px;
+}
+.footer-brand h3 {
+  color: var(--color-white);
+  font-size: 16px;
+  margin-bottom: 12px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
+}
+.footer-brand p { line-height: 1.7; }
+.footer-nav h4,
+.footer-contact h4 {
+  color: var(--color-white);
+  font-size: 16px;
+  margin-bottom: 16px;
+}
+.footer-links li { margin-bottom: 10px; }
+.footer-links a { transition: color 0.2s ease; }
+.footer-links a:hover { color: var(--color-white); }
+.footer-contact p { margin-bottom: 14px; }
+
+.footer-bottom {
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding: 20px 0;
+}
+.footer-bottom-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* ===== RESPONSIVE ===== */
+@media (max-width: 991px) {
+  .nav-toggle { display: flex; }
+
+  .main-nav {
+    position: fixed;
+    top: 76px;
+    left: 0;
+    right: 0;
+    background: var(--color-white);
+    box-shadow: var(--shadow-card-hover);
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.35s ease;
+  }
+  .main-nav.is-open { max-height: 500px; }
+
+  .nav-list {
+    flex-direction: column;
+    align-items: stretch;
+    padding: 16px 20px 24px;
+    gap: 4px;
+  }
+  /* Dropdown jadi expand biasa di mobile */
+  .nav-list .sub-menu {
+    position: static;
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+    box-shadow: none;
+    padding-left: 16px;
+    display: none;
+  }
+  .nav-list li:hover > .sub-menu { display: block; }
+
+  .footer-grid { grid-template-columns: 1fr; gap: 32px; }
+}
+
+@media (max-width: 575px) {
+  .header-actions .btn { display: none; } /* sembunyikan CTA di layar kecil */
+  .header-inner { height: 64px; }
+}
